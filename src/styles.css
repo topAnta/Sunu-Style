@@ -151,3 +151,17 @@
   .product-modal-info{padding:24px 20px 28px;overflow:visible}
   .product-modal-info h2{font-size:27px}
 }
+
+/* Connexion accessible sur mobile */
+.icon-button.account-icon{display:none;color:#13211b;padding:0;place-items:center;border:0;background:none;cursor:pointer}
+.mobile-account{display:none}
+@media(max-width:900px){
+  .icon-button.account-icon{display:grid;width:40px;height:44px}
+  .icon-button.wish{display:none}
+  .nav.open .mobile-account{display:grid;grid-column:1/-1;gap:10px;margin-top:10px;padding-top:18px;border-top:1px solid #e3dccd}
+  .mobile-account-main{height:50px;border:0;background:#0c2a20;color:#fff;font:600 16px 'DM Sans',sans-serif;cursor:pointer}
+  .mobile-account-link{height:46px;border:1px solid #d9d0bf;background:none;color:#0c2a20;font:500 15px 'DM Sans',sans-serif;cursor:pointer}
+  .mobile-language{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .mobile-language button{height:44px;border:1px solid #d9d0bf;background:none;font:500 14px 'DM Sans',sans-serif;color:#5c5442;cursor:pointer}
+  .mobile-language button.chosen{border-color:#0c2a20;color:#0c2a20;font-weight:700}
+}
