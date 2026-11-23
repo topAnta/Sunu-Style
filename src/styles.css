@@ -165,3 +165,46 @@
   .mobile-language button{height:44px;border:1px solid #d9d0bf;background:none;font:500 14px 'DM Sans',sans-serif;color:#5c5442;cursor:pointer}
   .mobile-language button.chosen{border-color:#0c2a20;color:#0c2a20;font-weight:700}
 }
+
+/* ===== Accueil « famille » — couleur principale jaune ===== */
+:root{--sunu-yellow:#f2c230;--sunu-yellow-dark:#d9a916;--sunu-ink:#13211b}
+.hero.hero-family{position:relative;display:block;padding:0;min-height:0;height:clamp(480px,44vw,660px);overflow:hidden;background:#2a2119}
+.family-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.family-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,12,0) 35%,rgba(10,14,12,.55) 62%,rgba(10,14,12,.86) 100%)}
+.family-copy{position:absolute;left:0;right:0;bottom:clamp(28px,4vw,56px);display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;padding:0 20px}
+.family-copy h1{margin:0;font:600 clamp(40px,5.2vw,78px)/1.02 'Playfair Display',serif;letter-spacing:-.02em;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.family-copy h1 em{display:block;font-style:italic;color:var(--sunu-yellow)}
+.family-swoosh{width:clamp(150px,16vw,240px);height:14px;color:var(--sunu-yellow);margin:6px 0 14px}
+.family-copy p{margin:0 0 22px;font-size:clamp(15px,1.4vw,20px);font-weight:500;letter-spacing:.01em;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.family-cta{display:inline-flex;align-items:center;gap:14px;padding:16px 30px;border-radius:999px;background:var(--sunu-yellow);color:var(--sunu-ink)!important;font-size:17px;font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.family-cta:hover{background:var(--sunu-yellow-dark)}
+.family-credit{position:absolute;right:14px;bottom:8px;font-size:10px;color:rgba(255,255,255,.7)}
+
+/* Jaune comme couleur d'action côté clients */
+.product-card .order-link,.product-modal-order{background:var(--sunu-yellow)!important;color:var(--sunu-ink)!important}
+.product-card .order-link:hover,.product-modal-order:hover{background:var(--sunu-yellow-dark)!important}
+.product-card .order-link.disabled,.product-modal-order.disabled{background:#eeeae0!important;color:#6b6656!important}
+.nav button:hover{box-shadow:inset 0 -2px 0 var(--sunu-yellow)}
+.topline svg{color:var(--sunu-yellow)}
+
+@media(max-width:700px){
+  .hero.hero-family{height:auto;background:#0c2a20}
+  .family-photo{position:relative;height:330px;object-position:50% 12%}
+  .family-shade{display:none}
+  .family-copy{position:relative;bottom:auto;padding:26px 20px 34px}
+  .family-copy h1{font-size:38px;text-shadow:none}
+  .family-copy p{font-size:14px;text-shadow:none}
+  .family-cta{width:100%;justify-content:center}
+  .family-credit{position:static;display:block;text-align:center;padding:0 0 12px;background:#0c2a20}
+}
+.hero.hero-family{height:clamp(460px,38vw,600px)}
+.hero.hero-family .family-copy h1{color:#fff;max-width:none;margin:0;font-size:clamp(34px,4vw,60px);white-space:nowrap}
+.hero.hero-family .family-copy h1 em{display:inline;margin-left:.25em}
+.family-shade{background:linear-gradient(180deg,rgba(10,14,12,0) 45%,rgba(10,14,12,.6) 70%,rgba(10,14,12,.9) 100%)}
+.family-copy{bottom:clamp(22px,3vw,40px)}
+.family-copy p{margin-bottom:18px}
+@media(max-width:700px){
+  .hero.hero-family{height:auto}
+  .hero.hero-family .family-copy h1{white-space:normal;font-size:36px}
+  .hero.hero-family .family-copy h1 em{display:block;margin:0}
+}

@@ -82,9 +82,16 @@ export default function App() {
       <div className="header-actions">{user && userRole ? <><button className="team-link" onClick={() => setWorkspaceOpen(true)}>{userRole === 'admin' ? 'Administration' : 'Mon espace'}</button><button className="team-link account-link" onClick={() => setAuthOpen(true)}>Compte</button></> : <button className="team-link" onClick={() => setAuthOpen(true)}>Connexion</button>}<label className="language"><span className={lang === 'fr' ? 'chosen' : ''} onClick={() => setLang('fr')}>FR</span><i>/</i><span className={lang === 'wo' ? 'chosen' : ''} onClick={() => setLang('wo')}>WO</span></label><button className="icon-button account-icon" onClick={() => user && userRole ? setWorkspaceOpen(true) : setAuthOpen(true)} aria-label={user && userRole ? (userRole === 'admin' ? 'Administration' : 'Mon espace') : 'Connexion'}><UserRound size={24} strokeWidth={1.7}/></button><button className="icon-button wish" aria-label="Favoris"><Heart size={24} strokeWidth={1.7}/></button><button className="icon-button bag" aria-label="Panier"><ShoppingCart size={24} strokeWidth={1.7}/></button></div>
     </header>
     <main id="top">
-      <section className="hero hero-teranga">
-        <div className="hero-photo" role="img" aria-label="Jeune homme en veste noire devant le Monument de la Renaissance africaine, à Dakar"><div className="hero-card"><span>ÉDITION</span><b>TERANGA</b><small>Collection · 2026</small></div></div>
-        <div className="hero-copy"><div className="hero-eyebrow">{t.heroEyebrow}</div><h1>{t.heroTitle}</h1><p>{t.heroText}</p><a className="button primary hero-cta" href="#collection">{t.explore}<ArrowRight size={20}/></a></div>
+      <section className="hero hero-family">
+        <img className="family-photo" src="/hero-family.jpg" alt="Quatre membres de la famille SUNU STYLE, chacun dans son propre style" />
+        <div className="family-shade" aria-hidden="true"></div>
+        <div className="family-copy">
+          <h1>{t.heroTitle}{t.heroAccent && <em>{t.heroAccent}</em>}</h1>
+          <svg className="family-swoosh" viewBox="0 0 240 16" aria-hidden="true"><path d="M4 12C70 3 160 1 236 6" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/></svg>
+          <p>{t.heroText}</p>
+          <a className="family-cta" href="#collection">{t.explore}<ArrowRight size={20}/></a>
+        </div>
+        <small className="family-credit">Photos : la famille SUNU STYLE · KX Vision</small>
       </section>
       <section className="category-strip collection-strip"><span className="strip-label">Explorer par collection</span>{categories.map((c, i) => <button key={c.id} onClick={() => { setCategory(c.id); document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' }) }}>{i > 0 && <span className="strip-num">0{i+1}</span>}<b>{lang === 'fr' ? c.name_fr : c.name_wo}</b>{i < categories.length - 1 && <ArrowRight size={17}/>}</button>)}</section>
       <section className="collection" id="collection">
