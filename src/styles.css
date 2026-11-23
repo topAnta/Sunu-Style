@@ -262,3 +262,14 @@ html,body{overflow-x:clip}
   .team-link{font-size:13px}
   .language{font-size:13px}
 }
+
+/* ===== Téléphone : photo de groupe entière, réduite, texte en dessous ===== */
+@media(max-width:700px){
+  .hero.hero-family{height:auto!important;min-height:0!important;background:#0c2a20!important}
+  .hero.hero-family .family-photo{display:block!important;position:relative!important;inset:auto;width:100%;height:auto!important;aspect-ratio:2.5/1;object-fit:cover;object-position:50% 20%}
+  .hero.hero-family .family-shade{display:none!important}
+  .hero.hero-family .family-copy{position:relative!important;bottom:auto!important;padding:22px 20px 16px!important}
+  .hero.hero-family .family-copy h1{font-size:34px;text-shadow:none}
+  .hero.hero-family .family-copy p{text-shadow:none;margin-bottom:16px}
+  .hero.hero-family .family-credit{position:static!important;display:block;text-align:center;padding:2px 0 12px!important;background:none}
+}

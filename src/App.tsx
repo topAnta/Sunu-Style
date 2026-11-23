@@ -84,7 +84,7 @@ export default function App() {
     <main id="top">
       <section className="hero hero-family">
         <img className="family-photo" src="/hero-family.jpg" alt="Quatre membres de la famille SUNU STYLE, chacun dans son propre style" />
-        <div className="family-grid">{['Vendeuse au foulard vert', 'Vendeuse en hijab blanc', 'Vendeuse au foulard orange', 'Vendeur en veste noire'].map((label, i) => <img key={label} src={`/family-${i + 1}.jpg`} alt={label} />)}</div>
+        
         <div className="family-shade" aria-hidden="true"></div>
         <div className="family-copy">
           <h1>{t.heroTitle}{t.heroAccent && <em>{t.heroAccent}</em>}</h1>
