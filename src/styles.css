@@ -273,3 +273,19 @@ html,body{overflow-x:clip}
   .hero.hero-family .family-copy p{text-shadow:none;margin-bottom:16px}
   .hero.hero-family .family-credit{position:static!important;display:block;text-align:center;padding:2px 0 12px!important;background:none}
 }
+
+/* ===== Crème clair à la place du vert (bande du haut + bloc d'accueil mobile) ===== */
+:root{--sunu-cream:#f7f1e6;--sunu-cream-deep:#ede3d1;--sunu-gold-text:#9a6f06}
+.topline{background:var(--sunu-cream-deep)!important;color:#16120e!important;border-bottom:1px solid #e2d6c0}
+.topline svg{color:var(--sunu-gold-text)!important}
+.topline-right{color:#16120e!important}
+@media(max-width:700px){
+  .hero.hero-family{background:var(--sunu-cream)!important}
+  .hero.hero-family .family-copy{color:#16120e}
+  .hero.hero-family .family-copy h1{color:#16120e!important}
+  .hero.hero-family .family-copy h1 em{color:var(--sunu-gold-text)}
+  .hero.hero-family .family-swoosh{color:#d9a916}
+  .hero.hero-family .family-copy p{color:#3b3a33}
+  .hero.hero-family .family-cta{box-shadow:0 8px 20px rgba(154,111,6,.22)}
+  .hero.hero-family .family-credit{color:#6b6656!important}
+}
