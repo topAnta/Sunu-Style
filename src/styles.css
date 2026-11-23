@@ -289,3 +289,15 @@ html,body{overflow-x:clip}
   .hero.hero-family .family-cta{box-shadow:0 8px 20px rgba(154,111,6,.22)}
   .hero.hero-family .family-credit{color:#6b6656!important}
 }
+
+/* Connexion bien visible sur téléphone */
+.account-label{display:none}
+@media(max-width:900px){
+  .header-actions .icon-button.bag{display:none}
+  .icon-button.account-icon{display:inline-flex!important;align-items:center;gap:6px;width:auto!important;height:40px;padding:0 12px!important;border:1px solid #16120e!important;border-radius:999px;color:#16120e}
+  .account-label{display:inline;font:600 13px 'DM Sans',sans-serif;letter-spacing:.01em;white-space:nowrap}
+  .nav.open .mobile-account .mobile-account-main{display:flex;align-items:center;justify-content:center;height:50px;width:100%;border:0;border-radius:999px;background:#16120e;color:#fff;font:600 16px 'DM Sans',sans-serif;letter-spacing:0;box-shadow:none;padding:0}
+  .nav.open .mobile-account .mobile-account-link{display:flex;align-items:center;justify-content:center;height:46px;width:100%;border:1px solid #d9d0bf;border-radius:999px;background:none;color:#16120e;font:500 15px 'DM Sans',sans-serif;padding:0}
+  .nav.open .mobile-language button{display:flex;align-items:center;justify-content:center;border-radius:999px;font:500 14px 'DM Sans',sans-serif;padding:0}
+}
+@media(max-width:380px){.brand-africa{font-size:16px!important;letter-spacing:.1em}.account-label{font-size:12px}}
