@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
-import { ArrowRight, Search, ShoppingBag, ShoppingCart, Heart, MapPin, UserRound, Menu, X, Leaf, Instagram, Facebook } from 'lucide-react'
+import { ArrowRight, Search, ShoppingBag, ShoppingCart, Heart, MapPin, UserRound, Menu, X, Leaf, Instagram } from 'lucide-react'
 import type { User } from '@supabase/supabase-js'
 import { isSupabaseConfigured, supabase } from './lib/supabase'
 import SellerDashboard from './SellerDashboard'
@@ -103,7 +103,7 @@ export default function App() {
       </section>
       <section className="values"><div className="value-mark">S.</div><div><span className="eyebrow">SUNU STYLE · DE CHEZ NOUS</span><h2>Le style a meilleur goût<br/><em>quand il nous ressemble.</em></h2></div><p>Une sélection indépendante, portée par cinq boutiques familiales au Sénégal. Chaque pièce raconte une histoire, chaque achat soutient un commerce de proximité.</p></section>
     </main>
-    <footer className="footer"><a className="brand inverse" href="#top"><span className="brand-mark">S</span><span>SUNU <b>STYLE</b><small>La mode d'ici</small></span></a><p>{t.footer}</p><div className="social"><a href="#instagram" aria-label="Instagram"><Instagram/></a><a href="#facebook" aria-label="Facebook"><Facebook/></a></div><div className="footer-bottom"><span>© 2026 SUNU STYLE</span><span>FAIT AVEC ♥ AU SÉNÉGAL</span><a href="#privacy">Confidentialité</a></div></footer>
+    <footer className="footer"><a className="brand inverse" href="#top"><span className="brand-mark">S</span><span>SUNU <b>STYLE</b><small>La mode d'ici</small></span></a><p>{t.footer}</p><div className="social"><a href="https://www.instagram.com/sunustyle_officiel/" target="_blank" rel="noreferrer" aria-label="Instagram de SUNU STYLE (@sunustyle_officiel)"><Instagram/></a></div><div className="footer-bottom"><span>© 2026 SUNU STYLE</span><span>FAIT AVEC ♥ AU SÉNÉGAL</span><a href="#privacy">Confidentialité</a></div></footer>
     {selected && <ProductModal product={selected} categoryName={categories.find(c => c.id === selected.category_id)?.name_fr} orderLink={orderLink(selected)} lang={lang} whatsappLabel={t.whatsapp} noPhoneLabel={t.noPhone} onClose={() => setSelected(null)} />}
     {user && !userRole && roleError && <div className="setup-notice">{roleError}</div>}
     {!isSupabaseConfigured && <div className="setup-notice">Configuration Supabase requise pour charger les produits et activer les espaces sécurisés.</div>}
