@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
-import { ArrowRight, Search, ShoppingBag, ShoppingCart, Heart, MapPin, UserRound, Menu, X, Leaf, Instagram } from 'lucide-react'
+import { ArrowRight, Search, ShoppingBag, Heart, UserRound, Menu, X, Instagram, Truck, MessageCircle, Sparkles, ChevronDown } from 'lucide-react'
 import type { User } from '@supabase/supabase-js'
 import { isSupabaseConfigured, supabase } from './lib/supabase'
 import SellerDashboard from './SellerDashboard'
@@ -11,8 +11,8 @@ import { copy, type Language } from './i18n'
 import type { Category, Product } from './types'
 
 const fallbackCategories: Category[] = [
-  { id: 'women', name_fr: 'Femmes', name_wo: 'Jigéen', slug: 'femmes' }, { id: 'men', name_fr: 'Hommes', name_wo: 'Góor', slug: 'hommes' },
-  { id: 'shoes', name_fr: 'Chaussures', name_wo: 'Dallu', slug: 'chaussures' }, { id: 'hijabs', name_fr: 'Hijabs', name_wo: 'Hijab', slug: 'hijabs' }, { id: 'accessories', name_fr: 'Accessoires', name_wo: 'Yëf yu yokk', slug: 'accessoires' }
+  { id: 'jersey', name_fr: 'Hijabs jersey', name_wo: 'Hijab jersey', slug: 'hijabs-jersey' }, { id: 'mousseline', name_fr: 'Hijabs mousseline', name_wo: 'Hijab mousseline', slug: 'hijabs-mousseline' },
+  { id: 'soie', name_fr: 'Soie & satin', name_wo: 'Soie & satin', slug: 'hijabs-soie-satin' }, { id: 'khimars', name_fr: 'Khimars', name_wo: 'Khimar', slug: 'khimars' }, { id: 'accessoires-hijab', name_fr: 'Sous-hijabs & accessoires', name_wo: 'Sous-hijab & accessoires', slug: 'accessoires-hijab' }
 ]
 
 export default function App() {
@@ -21,7 +21,7 @@ export default function App() {
   const [categories, setCategories] = useState<Category[]>(fallbackCategories)
   const [category, setCategory] = useState('all')
   const [query, setQuery] = useState('')
-  const [maxPrice, setMaxPrice] = useState(300000)
+  const [maxPrice, setMaxPrice] = useState(300)
   const [menuOpen, setMenuOpen] = useState(false)
   const [authOpen, setAuthOpen] = useState(() => window.location.hash.includes('type=invite') || window.location.hash.includes('type=recovery'))
   const [user, setUser] = useState<User | null>(null)
@@ -30,6 +30,12 @@ export default function App() {
   const [roleError, setRoleError] = useState('')
   const [selected, setSelected] = useState<Product | null>(null)
   const t = copy[lang]
+  const [shopOpen, setShopOpen] = useState(false)
+  const catName = (c: Category) => lang === 'fr' ? c.name_fr : (c.name_wo ?? c.name_fr)
+  const firstImage = (catId: string) => products.find(p => p.category_id === catId && p.images?.[0])?.images?.[0]
+  const showcase = products.filter(p => p.images?.[0]).slice(0, 4)
+  function openCategory(id: string) { setCategory(id); setMenuOpen(false); setShopOpen(false); document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' }) }
+  function goTo(id: string) { setMenuOpen(false); setShopOpen(false); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }) }
 
   useEffect(() => {
     if (!supabase) return
@@ -73,37 +79,96 @@ export default function App() {
     return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`
   }
 
-  return <div className="site-shell">
-    <div className="topline"><Leaf size={15}/><span>{t.announcement}</span><span className="topline-right"><MapPin size={15}/>Dakar - Sénégal</span></div>
-    <header className="header">
-      <button className="icon-button mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Menu">{menuOpen ? <X/> : <Menu/>}</button>
-      <a className="brand brand-africa" href="#top"><AfricaMark/><span>SUNU STYLE</span></a>
-      <nav className={menuOpen ? 'nav open' : 'nav'}>{categories.map(c => <button key={c.id} onClick={() => { setCategory(c.id); setMenuOpen(false); document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' }) }}>{lang === 'fr' ? c.name_fr : c.name_wo}</button>)}<div className="mobile-account">{user && userRole ? <><button className="mobile-account-main" onClick={() => { setMenuOpen(false); setWorkspaceOpen(true) }}>{userRole === 'admin' ? 'Administration' : 'Mon espace'}</button><button className="mobile-account-link" onClick={() => { setMenuOpen(false); setAuthOpen(true) }}>Compte</button></> : <button className="mobile-account-main" onClick={() => { setMenuOpen(false); setAuthOpen(true) }}>Connexion</button>}<div className="mobile-language"><button className={lang === 'fr' ? 'chosen' : ''} onClick={() => setLang('fr')}>Français</button><button className={lang === 'wo' ? 'chosen' : ''} onClick={() => setLang('wo')}>Wolof</button></div></div></nav>
-      <div className="header-actions">{user && userRole ? <><button className="team-link" onClick={() => setWorkspaceOpen(true)}>{userRole === 'admin' ? 'Administration' : 'Mon espace'}</button><button className="team-link account-link" onClick={() => setAuthOpen(true)}>Compte</button></> : <button className="team-link" onClick={() => setAuthOpen(true)}>Connexion</button>}<label className="language"><span className={lang === 'fr' ? 'chosen' : ''} onClick={() => setLang('fr')}>FR</span><i>/</i><span className={lang === 'wo' ? 'chosen' : ''} onClick={() => setLang('wo')}>WO</span></label><button className="icon-button account-icon" onClick={() => user && userRole ? setWorkspaceOpen(true) : setAuthOpen(true)} aria-label={user && userRole ? (userRole === 'admin' ? 'Administration' : 'Mon espace') : 'Connexion'}><UserRound size={22} strokeWidth={1.8}/><span className="account-label">{user && userRole ? (userRole === 'admin' ? 'Admin' : 'Mon espace') : 'Connexion'}</span></button><button className="icon-button wish" aria-label="Favoris"><Heart size={24} strokeWidth={1.7}/></button><button className="icon-button bag" aria-label="Panier"><ShoppingCart size={24} strokeWidth={1.7}/></button></div>
+  const accountLabel = user && userRole ? (userRole === 'admin' ? 'Administration' : 'Mon espace') : 'Connexion'
+  const openAccount = () => { setMenuOpen(false); if (user && userRole) setWorkspaceOpen(true); else setAuthOpen(true) }
+  const fabricTones = ['#1d1517', '#d9b89c', '#1f4a3d', '#e9e2f0']
+
+  return <div className="site-shell ss">
+    <div className="ss-topbar"><span>{t.announcement}</span><span className="ss-topbar-sep">|</span><span>{t.topbarRight} ✨</span></div>
+    <header className="ss-header">
+      <button className="ss-icon ss-burger" onClick={() => setMenuOpen(!menuOpen)} aria-label="Menu">{menuOpen ? <X/> : <Menu/>}</button>
+      <a className="ss-brand" href="#top" onClick={e => { e.preventDefault(); goTo('top') }}><HijabMark/><span><b>SUNU STYLE</b><small>{t.tagline}</small></span></a>
+      <nav className={menuOpen ? 'ss-nav open' : 'ss-nav'}>
+        <button className="ss-nav-pill" onClick={() => goTo('top')}>{t.home}</button>
+        <div className="ss-shop">
+          <button onClick={() => setShopOpen(!shopOpen)} aria-expanded={shopOpen}>{t.shop}<ChevronDown size={16}/></button>
+          <div className={shopOpen ? 'ss-shop-menu open' : 'ss-shop-menu'}>
+            <button onClick={() => openCategory('all')}>{t.all}</button>
+            {categories.map(c => <button key={c.id} onClick={() => openCategory(c.id)}>{catName(c)}</button>)}
+          </div>
+        </div>
+        <button onClick={() => goTo('a-propos')}>{t.about}</button>
+        <button onClick={() => goTo('contact')}>{t.contact}</button>
+        <div className="ss-mobile-extra">
+          <button className="ss-mobile-account" onClick={openAccount}>{accountLabel}</button>
+          {user && userRole && <button className="ss-mobile-link" onClick={() => { setMenuOpen(false); setAuthOpen(true) }}>Compte</button>}
+          <div className="ss-mobile-lang"><button className={lang === 'fr' ? 'chosen' : ''} onClick={() => setLang('fr')}>Français</button><button className={lang === 'wo' ? 'chosen' : ''} onClick={() => setLang('wo')}>Wolof</button></div>
+        </div>
+      </nav>
+      <div className="ss-actions">
+        <span className="ss-lang"><button className={lang === 'fr' ? 'chosen' : ''} onClick={() => setLang('fr')}>FR</button>/<button className={lang === 'wo' ? 'chosen' : ''} onClick={() => setLang('wo')}>WO</button></span>
+        <button className="ss-icon" onClick={() => { goTo('collection'); setTimeout(() => document.getElementById('ss-search')?.focus(), 500) }} aria-label="Rechercher"><Search size={23} strokeWidth={1.7}/></button>
+        <button className="ss-icon ss-account" onClick={openAccount} aria-label={accountLabel} title={accountLabel}><UserRound size={23} strokeWidth={1.7}/>{user && userRole && <span className="ss-account-label">{userRole === 'admin' ? 'Admin' : 'Mon espace'}</span>}</button>
+        <button className="ss-icon" onClick={() => goTo('collection')} aria-label="Boutique"><ShoppingBag size={23} strokeWidth={1.7}/></button>
+      </div>
     </header>
     <main id="top">
-      <section className="hero hero-family">
-        <img className="family-photo" src="/hero-family.jpg" alt="Quatre membres de la famille SUNU STYLE, chacun dans son propre style" />
-        
-        <div className="family-shade" aria-hidden="true"></div>
-        <div className="family-copy">
-          <h1>{t.heroTitle}{t.heroAccent && <em>{t.heroAccent}</em>}</h1>
-          <svg className="family-swoosh" viewBox="0 0 240 16" aria-hidden="true"><path d="M4 12C70 3 160 1 236 6" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/></svg>
+      <section className="ss-hero">
+        <div className="ss-hero-copy">
+          <span className="ss-script">{t.heroScript}</span>
+          <h1>SUNU STYLE</h1>
+          <span className="ss-gold-line" aria-hidden="true"></span>
           <p>{t.heroText}</p>
-          <a className="family-cta" href="#collection">{t.explore}<ArrowRight size={20}/></a>
+          <a className="ss-btn" href="#collection" onClick={e => { e.preventDefault(); goTo('collection') }}>{t.explore}<ArrowRight size={18}/></a>
         </div>
-        <small className="family-credit">Photos : la famille SUNU STYLE · KX Vision</small>
+        <div className="ss-hero-photo"><img src="/hero-hijab.jpg" alt="Femme portant un hijab noir, collection SUNU STYLE"/></div>
       </section>
-      <section className="category-strip collection-strip"><span className="strip-label">Explorer par collection</span>{categories.map((c, i) => <button key={c.id} onClick={() => { setCategory(c.id); document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' }) }}>{i > 0 && <span className="strip-num">0{i+1}</span>}<b>{lang === 'fr' ? c.name_fr : c.name_wo}</b>{i < categories.length - 1 && <ArrowRight size={17}/>}</button>)}</section>
-      <section className="collection" id="collection">
-        <div className="section-heading"><div><div className="eyebrow"><span/> {t.featured}</div><h2>À découvrir <em>maintenant</em></h2><p>{t.subtitle}</p></div><a href="#products" className="text-link">{t.all}<ArrowRight size={16}/></a></div>
-        <div className="filter-row"><div className="search-box"><Search size={17}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder={t.search}/></div><div className="filters"><select value={category} onChange={e => setCategory(e.target.value)}><option value="all">{t.filters} · {t.all}</option>{categories.map(c => <option value={c.id} key={c.id}>{lang === 'fr' ? c.name_fr : c.name_wo}</option>)}</select><label className="price-filter"><span>{t.price}: {maxPrice.toLocaleString('fr-FR')} FCFA</span><input type="range" min="5000" max="300000" step="5000" value={maxPrice} onChange={e => setMaxPrice(Number(e.target.value))}/></label></div></div>
-        <div className="product-grid" id="products">{visible.length ? visible.map(p => <article className="product-card" key={p.id}><a className="product-photo" href="#produit" onClick={e => { e.preventDefault(); setSelected(p) }} aria-label={`Voir ${p.name_fr} en grand`}>{p.images?.[0] ? <img src={publicImageUrl(p.images[0].storage_path)} alt={p.images[0].alt_text ?? p.name_fr} loading="lazy"/> : <span className="photo-placeholder"><ShoppingBag size={28}/></span>}<span className="product-tag">{categories.find(c => c.id === p.category_id)?.name_fr}</span><span className="quick-order" aria-hidden="true"><Search size={17}/></span></a><div className="product-info"><span className="seller-name">{p.seller?.display_name ?? 'Boutique partenaire'}</span><h3><button className="product-title-button" onClick={() => setSelected(p)}>{lang === 'wo' && p.name_wo ? p.name_wo : p.name_fr}</button></h3><div className="product-bottom"><b>{p.price_xof.toLocaleString('fr-FR')} <small>FCFA</small></b>{orderLink(p) ? <a href={orderLink(p)} target="_blank" rel="noreferrer" className="order-link">{t.whatsapp}<ArrowRight size={14}/></a> : <span className="order-link disabled">{t.noPhone}</span>}</div>{lang === 'wo' && p.translation_status !== 'verified' && <small className="translation-note">{t.translationNote}</small>}</div></article>) : <div className="empty-state"><ShoppingBag size={28}/><p>{t.empty}</p></div>}</div>
-        <div className="ad-slot"><span>ESPACE PARTENAIRE</span><b>Un bel espace pour les marques qui nous ressemblent.</b><small>Emplacement publicitaire discret</small></div>
+      <section className="ss-features">
+        <div><Truck size={30} strokeWidth={1.4}/><span>{t.feature1}</span></div>
+        <div><MessageCircle size={30} strokeWidth={1.4}/><span>{t.feature2}</span></div>
+        <div><Sparkles size={30} strokeWidth={1.4}/><span>{t.feature3}</span></div>
+        <div><Heart size={30} strokeWidth={1.4}/><span>{t.feature4}</span></div>
       </section>
-      <section className="values"><div className="value-mark">S.</div><div><span className="eyebrow">SUNU STYLE · DE CHEZ NOUS</span><h2>Le style a meilleur goût<br/><em>quand il nous ressemble.</em></h2></div><p>Une sélection indépendante, portée par cinq boutiques familiales au Sénégal. Chaque pièce raconte une histoire, chaque achat soutient un commerce de proximité.</p></section>
+      <section className="ss-categories">
+        <div className="ss-kicker"><span/>{t.catKicker}<span/></div>
+        <h2>{t.catTitle} <Heart size={30} strokeWidth={1.6}/></h2>
+        <div className="ss-cat-grid">{categories.map((c, i) => { const img = firstImage(c.id); return <button key={c.id} className="ss-cat-card" onClick={() => openCategory(c.id)} style={{ background: fabricTones[i % 4] }}>
+          {img ? <img src={publicImageUrl(img.storage_path)} alt={img.alt_text ?? catName(c)} loading="lazy"/> : <HijabSilhouette/>}
+          <span className="ss-cat-label">{catName(c)}<span className="ss-round"><ArrowRight size={16}/></span></span>
+        </button> })}</div>
+      </section>
+      <section className="ss-banner">
+        <div className="ss-banner-copy">
+          <span className="ss-script big">{t.collectionsScript} <Heart size={30} strokeWidth={1.4}/></span>
+          <p>{t.collectionsText}</p>
+          <a className="ss-btn" href="#collection" onClick={e => { e.preventDefault(); openCategory('all') }}>{t.discover}<ArrowRight size={18}/></a>
+        </div>
+        <div className="ss-banner-strip">{[0, 1, 2, 3].map(i => { const p = showcase[i]; return <div key={i} className="ss-slice" style={{ background: fabricTones[i] }}>
+          {p?.images?.[0] ? <img src={publicImageUrl(p.images[0].storage_path)} alt={p.images[0].alt_text ?? p.name_fr} loading="lazy"/> : <HijabSilhouette/>}
+        </div> })}</div>
+      </section>
+      <section className="collection ss-collection" id="collection">
+        <div className="ss-kicker"><span/>{t.featured}<span/></div>
+        <h2 className="ss-section-title">{t.subtitle}</h2>
+        <div className="filter-row"><div className="search-box"><Search size={17}/><input id="ss-search" value={query} onChange={e => setQuery(e.target.value)} placeholder={t.search}/></div><div className="filters"><select value={category} onChange={e => setCategory(e.target.value)}><option value="all">{t.filters} · {t.all}</option>{categories.map(c => <option value={c.id} key={c.id}>{catName(c)}</option>)}</select><label className="price-filter"><span>{t.price} : {maxPrice} $</span><input type="range" min="5" max="300" step="5" value={maxPrice} onChange={e => setMaxPrice(Number(e.target.value))}/></label></div></div>
+        <div className="product-grid" id="products">{visible.length ? visible.map(p => <article className="product-card" key={p.id}><a className="product-photo" href="#produit" onClick={e => { e.preventDefault(); setSelected(p) }} aria-label={`Voir ${p.name_fr} en grand`}>{p.images?.[0] ? <img src={publicImageUrl(p.images[0].storage_path)} alt={p.images[0].alt_text ?? p.name_fr} loading="lazy"/> : <span className="photo-placeholder"><ShoppingBag size={28}/></span>}<span className="product-tag">{categories.find(c => c.id === p.category_id)?.name_fr}</span><span className="quick-order" aria-hidden="true"><Search size={17}/></span></a><div className="product-info"><span className="seller-name">{p.seller?.display_name ?? 'SUNU STYLE'}</span><h3><button className="product-title-button" onClick={() => setSelected(p)}>{lang === 'wo' && p.name_wo ? p.name_wo : p.name_fr}</button></h3><div className="product-bottom"><b>{p.price_xof.toLocaleString('fr-CA')} <small>$</small></b>{orderLink(p) ? <a href={orderLink(p)} target="_blank" rel="noreferrer" className="order-link">{t.whatsapp}<ArrowRight size={14}/></a> : <span className="order-link disabled">{t.noPhone}</span>}</div>{lang === 'wo' && p.translation_status !== 'verified' && <small className="translation-note">{t.translationNote}</small>}</div></article>) : <div className="empty-state"><ShoppingBag size={28}/><p>{t.empty}</p></div>}</div>
+      </section>
+      <section className="ss-about" id="a-propos">
+        <span className="ss-script">{t.aboutScript}</span>
+        <h2>{t.aboutTitle}<br/><em>{t.aboutAccent}</em></h2>
+        <p>{t.aboutText}</p>
+      </section>
+      <section className="ss-community" id="contact">
+        <div className="ss-community-text"><Instagram size={34} strokeWidth={1.4}/><div><b>{t.communityTitle}</b><small>{t.communityText}</small></div></div>
+        <a className="ss-btn dark" href="https://www.instagram.com/sunustyle_officiel/" target="_blank" rel="noreferrer">{t.follow}<ArrowRight size={18}/></a>
+      </section>
     </main>
-    <footer className="footer"><a className="brand inverse" href="#top"><span className="brand-mark">S</span><span>SUNU <b>STYLE</b><small>La mode d'ici</small></span></a><p>{t.footer}</p><div className="social"><a href="https://www.instagram.com/sunustyle_officiel/" target="_blank" rel="noreferrer" aria-label="Instagram de SUNU STYLE (@sunustyle_officiel)"><Instagram/></a></div><div className="footer-bottom"><span>© 2026 SUNU STYLE</span><span>FAIT AVEC ♥ AU SÉNÉGAL</span><a href="#privacy">Confidentialité</a></div></footer>
+    <footer className="ss-footer">
+      <a className="ss-brand" href="#top" onClick={e => { e.preventDefault(); goTo('top') }}><HijabMark/><span><b>SUNU STYLE</b><small>{t.tagline}</small></span></a>
+      <nav><button onClick={() => goTo('collection')}>{t.shop}</button><span>|</span><button onClick={() => goTo('a-propos')}>{t.about}</button><span>|</span><button onClick={() => goTo('contact')}>{t.contact}</button><span>|</span><a href="#privacy">Confidentialité</a></nav>
+      <p className="ss-script">{t.footerScript} <Heart size={22} strokeWidth={1.4}/></p>
+      <small className="ss-copyright">© 2026 SUNU STYLE · {t.footer}</small>
+    </footer>
     {selected && <ProductModal product={selected} categoryName={categories.find(c => c.id === selected.category_id)?.name_fr} orderLink={orderLink(selected)} lang={lang} whatsappLabel={t.whatsapp} noPhoneLabel={t.noPhone} onClose={() => setSelected(null)} />}
     {user && !userRole && roleError && <div className="setup-notice">{roleError}</div>}
     {!isSupabaseConfigured && <div className="setup-notice">Configuration Supabase requise pour charger les produits et activer les espaces sécurisés.</div>}
@@ -156,9 +221,18 @@ function AuthDialog({ user, role, onClose, onSignedOut }: { user: User | null; r
   return <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) onClose() }}><section className="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title"><button className="modal-close" onClick={onClose} aria-label="Fermer"><X size={19}/></button><div className="eyebrow"><span/> SUNU STYLE · ÉQUIPE</div><h2 id="auth-title">{user ? 'Bienvenue' : resetMode ? 'Créer un mot de passe' : 'Connexion'}</h2>{user ? <><p>Connectée avec {user.email}. Rôle : <b>{role ?? 'en cours de chargement'}</b>.</p><form onSubmit={saveNewPassword} className="password-form"><p className="auth-hint">Choisis ton mot de passe personnel pour ce compte.</p><label>Nouveau mot de passe<input type="password" autoComplete="new-password" minLength={12} required value={newPassword} onChange={e => setNewPassword(e.target.value)}/></label><label>Confirmer le mot de passe<input type="password" autoComplete="new-password" minLength={12} required value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)}/></label><button className="button secondary auth-submit" disabled={busy}>{busy ? 'Enregistrement…' : 'Enregistrer le mot de passe'}<ArrowRight size={16}/></button></form><p className="auth-hint">Tes produits se gèrent depuis « Mon espace » en haut de la page.</p><button className="button primary auth-submit" onClick={onSignedOut}>Se déconnecter</button></> : resetMode ? <><p className="auth-hint">Entre l’adresse utilisée pour l’invitation. Nous t’enverrons un lien pour choisir ton mot de passe.</p><form onSubmit={requestPasswordReset}><label>Adresse courriel<input type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)}/></label><button className="button primary auth-submit" disabled={busy}>{busy ? 'Envoi…' : 'Envoyer le lien'}<ArrowRight size={16}/></button></form><button className="form-link" onClick={() => { setResetMode(false); setMessage('') }}>Retour à la connexion</button></> : <><p className="auth-hint">Accès réservé aux comptes créés pour l’équipe SUNU STYLE.</p><form onSubmit={signIn}><label>Adresse courriel<input type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)}/></label><label>Mot de passe<input type="password" autoComplete="current-password" required value={signInPassword} onChange={e => setSignInPassword(e.target.value)}/></label><button className="button primary auth-submit" disabled={busy}>{busy ? 'Connexion…' : 'Se connecter'}<ArrowRight size={16}/></button></form><button className="form-link" onClick={() => { setResetMode(true); setMessage('') }}>Créer ou réinitialiser mon mot de passe</button></>}{message && <p className="auth-message" role="status">{message}</p>}</section></div>
 }
 
-function AfricaMark() {
-  return <svg className="africa-mark" viewBox="0 0 40 44" width="38" height="42" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
-    <path d="M12.5 2.5 18 2l3.2 2.6 4.6-.4 1.8 2.8 3.4 4.4 4.6.6-1.2 3.6-4.2 5-1 5.6-3.4 5.4-4.2 6.6-2.6 2-1.6-3.6.6-5.4-2.6-6.6.4-4.6-2-2.4-5.2-.8-4.2-4.6-.2-4.8 2.6-4.8z"/>
-    <path d="M35.6 30.5 34 35.8"/>
+/* Logo : silhouette de femme en hijab avec une couronne (dessin original) */
+function HijabMark() {
+  return <svg className="ss-mark" viewBox="0 0 64 72" width="54" height="60" aria-hidden="true">
+    <path d="M20 14 24 5l6 6 4-8 4 8 6-6 4 9z" fill="#c99a5b"/>
+    <path d="M32 16c-12 0-20 9-20 21 0 8 3 14 3 20-4 5-9 8-13 12h60c-6-4-11-9-13-15 4-4 6-9 5-15-1-12-10-23-22-23z" fill="#5b0f22"/>
+    <path d="M40 30c3 2 5 6 5 10s-2 7-5 8l2 4c-3 1-6 0-8-1 2-4 3-9 3-13 0-3 1-6 3-8z" fill="#f8ece8"/>
+  </svg>
+}
+
+/* Image de remplacement tant qu'il n'y a pas de vraie photo */
+function HijabSilhouette() {
+  return <svg className="ss-silhouette" viewBox="0 0 100 120" aria-hidden="true">
+    <path d="M50 14c-18 0-30 14-30 32 0 12 4 22 5 30-7 9-15 16-22 30h94c-9-12-17-20-21-28 6-7 9-15 8-25-2-20-16-39-34-39z" fill="currentColor"/>
   </svg>
 }

@@ -55,7 +55,7 @@ export default function ProductModal({ product, categoryName, orderLink, lang, w
       <div className="product-modal-info">
         {categoryName && <span className="product-modal-cat">{categoryName}</span>}
         <h2>{name}</h2>
-        <b className="product-modal-price">{product.price_xof.toLocaleString('fr-FR')} <small>FCFA</small></b>
+        <b className="product-modal-price">{product.price_xof.toLocaleString('fr-CA')} <small>$</small></b>
         {description && <p>{description}</p>}
         <div className="product-modal-seller"><span>{(product.seller?.display_name || 'B').charAt(0).toUpperCase()}</span><div><b>{product.seller?.display_name || 'Boutique partenaire'}</b><small>Commande directe sur WhatsApp</small></div></div>
         {orderLink ? <a className="product-modal-order" href={orderLink} target="_blank" rel="noreferrer">{whatsappLabel}<ArrowRight size={18}/></a> : <span className="product-modal-order disabled">{noPhoneLabel}</span>}
